@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ form_title }} · Лабораторна робота 6{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>{{ form_title }}</h2>
+    <form class="entity-form" method="post">
+        {{ form.hidden_tag() }}
+        {% for field in form if field.type not in ["CSRFTokenField", "SubmitField"] %}
+            <label for="{{ field.id }}">{{ field.label.text }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="errors">{% for error in field.errors %}<div>{{ error }}</div>{% endfor %}</div>{% endif %}
+        {% endfor %}
+        <div class="actions">
+            {{ form.submit(class="button") }}
+            <a class="button secondary" href="{{ url_for('profile_list') }}">Скасувати</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Користувачі · Лабораторна робота 6{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    <h2>Користувачі</h2>
+    {% if role == "admin" %}<a class="button" href="{{ url_for('user_create') }}">Додати користувача</a>{% endif %}
+</div>
+
+<section class="panel">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Логін</th><th>Ім'я</th><th>Роль</th>{% if role == "admin" %}<th>Дії</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.full_name }}</td>
+                    <td>{{ user.role }}</td>
+                    {% if role == "admin" %}
+                        <td>
+                            <div class="actions compact">
+                                <a class="button secondary" href="{{ url_for('user_update', user_id=user.id) }}">Змінити</a>
+                                <form method="post" action="{{ url_for('user_delete', user_id=user.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="button danger" type="submit">Видалити</button>
+                                </form>
+                            </div>
+                        </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

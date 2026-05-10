@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Профілі · Лабораторна робота 6{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    <h2>Профілі користувачів</h2>
+    {% if role == "admin" %}<a class="button" href="{{ url_for('profile_create') }}">Додати профіль</a>{% endif %}
+</div>
+
+<section class="panel">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Користувач</th><th>Email</th><th>Телефон</th><th>Місто</th>{% if role == "admin" %}<th>Дії</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for profile in profiles %}
+                <tr>
+                    <td>{{ profile.id }}</td>
+                    <td>{{ profile.user.full_name }}</td>
+                    <td>{{ profile.email }}</td>
+                    <td>{{ profile.phone }}</td>
+                    <td>{{ profile.city }}</td>
+                    {% if role == "admin" %}
+                        <td>
+                            <div class="actions compact">
+                                <a class="button secondary" href="{{ url_for('profile_update', profile_id=profile.id) }}">Змінити</a>
+                                <form method="post" action="{{ url_for('profile_delete', profile_id=profile.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="button danger" type="submit">Видалити</button>
+                                </form>
+                            </div>
+                        </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

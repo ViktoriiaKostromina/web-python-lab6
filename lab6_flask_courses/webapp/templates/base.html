@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Лабораторна робота 6{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div>
+            <h1>Лабораторна робота 6</h1>
+            <p>Вікторія Костроміна · Flask + SQLAlchemy</p>
+        </div>
+        <div class="header-actions">
+            <form class="search-form" action="{{ url_for('search') }}" method="get">
+                <input name="q" type="search" placeholder="Пошук курсу" value="{{ search_query|default('') }}">
+                <button type="submit">Знайти</button>
+            </form>
+            <div class="role-box">
+                <span>Роль: <strong>{% if role == "admin" %}адміністратор{% else %}користувач{% endif %}</strong></span>
+                <a href="{{ url_for('set_role', role='user') }}">Користувач</a>
+                <a href="{{ url_for('set_role', role='admin') }}">Адмін</a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <a href="{{ url_for('index') }}">Головна</a>
+        <a href="{{ url_for('course_list') }}">Курси</a>
+        <a href="{{ url_for('user_list') }}">Користувачі</a>
+        <a href="{{ url_for('profile_list') }}">Профілі</a>
+        <a href="{{ url_for('enrollment_list') }}">Записи</a>
+        <a href="{{ url_for('about') }}">Про роботу</a>
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section class="flash-list">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

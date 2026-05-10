@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Не знайдено · Лабораторна робота 6{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Не знайдено</h2>
+    <p>{{ object_name|capitalize }} з ID {{ object_id }} не знайдено або доступ заборонено.</p>
+    <a class="button" href="{{ url_for('index') }}">На головну</a>
+</section>
+{% endblock %}

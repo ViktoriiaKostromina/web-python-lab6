@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Головна · Лабораторна робота 6{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Головна</h2>
+    <p>
+        Це шоста лабораторна робота. Додаток створений на Flask, використовує Jinja,
+        Flask-WTF форми, сесії, SQLite, Flask-SQLAlchemy та міграції Flask-Migrate.
+    </p>
+</section>
+
+<section class="stats-grid">
+    <div class="stat"><span class="stat-number">{{ courses_count }}</span><span class="stat-label">Курси</span></div>
+    <div class="stat"><span class="stat-number">{{ users_count }}</span><span class="stat-label">Користувачі</span></div>
+    <div class="stat"><span class="stat-number">{{ profiles_count }}</span><span class="stat-label">Профілі</span></div>
+    <div class="stat"><span class="stat-number">{{ enrollments_count }}</span><span class="stat-label">Записи</span></div>
+</section>
+
+<section class="panel">
+    <h2>Дії</h2>
+    {% if role == "admin" %}
+        <p>Адміністратор може виконувати CRUD-операції для всіх сутностей.</p>
+        <div class="actions">
+            <a class="button" href="{{ url_for('course_create') }}">Додати курс</a>
+            <a class="button secondary" href="{{ url_for('user_create') }}">Додати користувача</a>
+            <a class="button secondary" href="{{ url_for('profile_create') }}">Додати профіль</a>
+            <a class="button secondary" href="{{ url_for('enrollment_create') }}">Додати запис</a>
+        </div>
+    {% else %}
+        <p>Користувач може переглядати курси, користувачів, профілі, записи та записуватися на курс.</p>
+        <a class="button" href="{{ url_for('course_list') }}">Переглянути курси</a>
+    {% endif %}
+</section>
+{% endblock %}

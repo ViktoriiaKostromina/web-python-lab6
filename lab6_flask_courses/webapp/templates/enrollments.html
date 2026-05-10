@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Записи · Лабораторна робота 6{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    <h2>Записи на курси</h2>
+    {% if role == "admin" %}<a class="button" href="{{ url_for('enrollment_create') }}">Додати запис</a>{% endif %}
+</div>
+
+<section class="panel">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Користувач</th><th>Курс</th><th>Дата запису</th>{% if role == "admin" %}<th>Дії</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for enrollment in enrollments %}
+                <tr>
+                    <td>{{ enrollment.id }}</td>
+                    <td>{{ enrollment.user.full_name }}</td>
+                    <td><a href="{{ url_for('course_detail', course_id=enrollment.course.id) }}">{{ enrollment.course.title }}</a></td>
+                    <td>{{ enrollment.enrolled_at.strftime("%Y-%m-%d %H:%M") }}</td>
+                    {% if role == "admin" %}
+                        <td>
+                            <div class="actions compact">
+                                <a class="button secondary" href="{{ url_for('enrollment_update', enrollment_id=enrollment.id) }}">Змінити</a>
+                                <form method="post" action="{{ url_for('enrollment_delete', enrollment_id=enrollment.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="button danger" type="submit">Видалити</button>
+                                </form>
+                            </div>
+                        </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
